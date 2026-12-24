@@ -8,6 +8,18 @@ const server = http.createServer(app);
 const io = new Server(server);
 
 app.use(express.static(path.join(__dirname, 'public')));
+const fs = require('fs');
+
+app.get('/', (_req, res) => {
+  const candidates = [
+    path.join(__dirname, 'public', 'index.html'),
+    path.join(__dirname, 'public ', 'index.html'),
+    path.join(__dirname, 'index.html'),
+  ];
+  const found = candidates.find((p) => fs.existsSync(p));
+  if (found) return res.sendFile(found);
+  res.status(404).send('Chua tim thay index.html');
+});
 
 app.get('/health', (_req, res) => {
   res.status(200).json({ status: 'ok' });
